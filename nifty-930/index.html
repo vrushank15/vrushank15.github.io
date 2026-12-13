@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nifty after 9:30: trade with the opening move, or against it?</title>
+<meta name="description" content="One year of Nifty 50 tested with a 100-point target and 50-point stop, Dec 2025 to Dec 2026.">
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;
+--border:rgba(11,11,11,.12);--with:#257de0;--against:#f47230;--up:#0aac23;--down:#dc3c3d;--neg:#ec4647;--mid:#efefef;--wash:rgba(37,125,224,.09)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;
+--border:rgba(255,255,255,.14);--with:#338ced;--against:#e76624;--neg:#eb6263;--mid:#383838;--wash:rgba(51,140,237,.14)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 64px}
+h1{font-size:26px;line-height:1.25;margin:0 0 4px}h2{font-size:18px;margin:0 0 2px}h3{font-size:15px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:75ch}.sub{color:var(--ink2);font-size:14px}
+section{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px;margin-top:16px;min-width:0}
+.bar{position:sticky;top:0;z-index:5;background:var(--page);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:12px 0;border-bottom:1px solid var(--border)}
+label{font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:3px}
+label.ck{flex-direction:row;align-items:center;gap:7px;height:34px;color:var(--ink)}
+input,select,button{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;height:34px;padding:0 9px}
+input[type=number]{width:84px}input[type=checkbox]{width:17px;height:17px;padding:0}button{cursor:pointer}button:hover{border-color:var(--ink2)}
+:focus-visible{outline:2px solid var(--with);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin:10px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px;margin-top:12px}
+.tiles b{display:block;font-size:26px;font-weight:600;line-height:1.25}.tiles span{font-size:13px;color:var(--ink2);display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{color:var(--ink2);font-weight:500}th:first-child,td:first-child{text-align:left}
+tr.pick{cursor:pointer}tr.pick:hover td{background:var(--wash)}tr.on td{background:var(--wash);font-weight:600}
+th button{border:0;background:none;height:auto;padding:0;color:inherit;font-weight:500}
+.list{max-height:460px;overflow:auto}.list th{position:sticky;top:0;background:var(--surface)}
+table.heat{border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.heat td,.heat th,.heat th:first-child,.heat td:first-child{text-align:center;padding:0;border:0}
+.heat th{font-size:12px;padding:3px 0}
+.heat td button{width:100%;border:0;border-radius:4px;height:32px;padding:0;font-size:12px;font-variant-numeric:tabular-nums}
+.heat td button[aria-pressed=true]{outline:2px solid var(--ink);font-weight:700}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin:6px 0}.leg i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}svg text.k{fill:var(--ink)}
+details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--ink2)}
+#tip{position:fixed;pointer-events:none;z-index:9;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:7px 10px;font-size:13px;display:none;max-width:280px;box-shadow:0 3px 12px rgba(0,0,0,.16)}
+#tip b{font-weight:600;margin-right:6px}#tip i{display:inline-block;width:14px;border-top:3px solid;vertical-align:middle;margin-right:6px}
+@media (max-width:800px){.two,.three{grid-template-columns:minmax(0,1fr)}.bar{position:static}main{padding:16px 12px 48px}section{padding:14px}}
+
+a{color:var(--with)}
+</style></head><body><main>
+<p class="sub"><a href="../">All notes</a></p>
+<h1>Nifty after 9:30: trade with the opening move, or against it?</h1>
+<p class="sub" id="scope"></p>
+<p>If Nifty is above its opening price at 9:30, is it better to buy or to short, with a 100-point target and a 50-point stop loss? And if it is below? Each trading day was tested both ways.</p>
+<p><b>Neither worked over this year.</b> Trading in the direction of the first 15 minutes did better than trading against it, but it only broke even before costs and lost after them.</p>
+
+<div class="bar">
+<label>Rule<select id="rule"></select></label>
+<label>Cost per trade (points)<input type="number" id="cost" min="0" max="100" step="1"></label>
+<label class="ck"><input type="checkbox" id="net"> Subtract cost</label></div>
+
+<section><h2 id="verdict" aria-live="polite"></h2><p class="sub" id="verdict2"></p><div class="tiles" id="tiles"></div></section>
+
+<section><h2>Profit over the year</h2><p class="sub">Running total in points, one unit of Nifty per trade.</p>
+<h3>All openings</h3><div id="eqAll"></div>
+<div class="two" style="margin-top:18px"><div><h3>Positive openings only</h3><div id="eqPos"></div></div><div><h3>Negative openings only</h3><div id="eqNeg"></div></div></div>
+<details><summary>Show as table (month-end totals)</summary><div class="scroll" id="eqTable"></div></details></section>
+
+<section><h2>All rules compared</h2><p class="sub">Click a rule to use it across the page.</p><div class="scroll" id="rules"></div></section>
+
+<section><h2>Other target and stop sizes</h2>
+<p class="sub">Average points per trade when following the opening. Blue is profit, red is loss. With this many combinations, the best cell is often just luck: trust a setting only if it and its neighbours are positive in both halves.</p>
+<p id="gridText"></p><div class="three" id="grids"></div></section>
+
+<div class="two"><section><h2>By month</h2><p class="sub">Total points for the chosen rule.</p><div id="months"></div><details><summary>Show as table</summary><div class="scroll" id="monthsT"></div></details></section>
+<section><h2>By weekday</h2><p class="sub">Total points for the chosen rule.</p><div id="wdays"></div><details><summary>Show as table</summary><div class="scroll" id="wdaysT"></div></details></section></div>
+
+<section><h2>Does a bigger opening move help?</h2><p class="sub">For the chosen rule, grouped by how far Nifty moved from its open by 9:30, in either direction.</p><div class="scroll" id="buckets"></div></section>
+
+<section><h2>How it was tested</h2>
+<p>Entry is at 9:30. A day is positive or negative by its 9:30 price against that day's open, not the previous close. If neither target nor stop is hit, the trade exits at 15:15, or at 15:00 from 3 August 2026, when the closing auction began. If one candle touches both, it counts as a stop. Cost is an assumption you can change above.</p>
+<p>Results were calculated from 1-minute Nifty 50 spot data from Upstox. No price data is published here, only calculated results. <a href="https://github.com/vrushank15/vrushank15.github.io/tree/main/nifty-930">Method and code</a></p>
+<p class="sub">Futures differ slightly, and option profits will not move point for point. One year is a small sample, and past results do not guarantee future ones.</p></section>
+<p class="sub" style="margin-top:24px">For information and education only; not investment advice.</p>
+</main><div id="tip"></div>
+<script>
+"use strict";
+const DATA={"days":[["2025-12-12",1,1,"STOP",-50.0,"TIME",-43.2],["2025-12-15",-1,0,"TARGET",100.0,"STOP",-50.0],["2025-12-16",-1,1,"STOP",-50.0,"TIME",64.0],["2025-12-17",1,0,"STOP",-50.0,"TARGET",100.0],["2025-12-18",1,0,"STOP",-50.0,"STOP",-50.0],["2025-12-19",1,1,"TIME",17.25,"TIME",-17.25],["2025-12-22",1,3,"TIME",49.45,"STOP",-50.0],["2025-12-23",-1,2,"TIME",31.95,"STOP",-50.0],["2025-12-24",1,2,"STOP",-50.0,"TIME",61.7],["2025-12-26",1,0,"STOP",-50.0,"TARGET",100.0],["2025-12-29",-1,0,"STOP",-50.0,"TARGET",100.0],["2025-12-30",-1,2,"TIME",55.7,"STOP",-50.0],["2025-12-31",1,2,"TARGET",100.0,"STOP",-50.0],["2026-01-01",1,0,"STOP",-50.0,"TIME",41.45],["2026-01-02",1,2,"TARGET",100.0,"STOP",-50.0],["2026-01-05",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-01-06",-1,0,"TARGET",100.0,"STOP",-50.0],["2026-01-07",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-01-08",-1,2,"STOP",-50.0,"TARGET",100.0],["2026-01-09",1,0,"STOP",-50.0,"STOP",-50.0],["2026-01-12",-1,5,"STOP",-50.0,"STOP",-50.0],["2026-01-13",-1,5,"STOP",-50.0,"STOP",-50.0],["2026-01-14",1,4,"STOP",-50.0,"STOP",-50.0],["2026-01-16",1,1,"TARGET",100.0,"STOP",-50.0],["2026-01-19",-1,4,"STOP",-50.0,"STOP",-50.0],["2026-01-20",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-01-21",1,2,"STOP",-50.0,"TARGET",100.0],["2026-01-22",1,2,"STOP",-50.0,"STOP",-50.0],["2026-01-23",0,0,"STOP",-50.0,"TARGET",100.0],["2026-01-27",-1,4,"TARGET",100.0,"STOP",-50.0],["2026-01-28",1,4,"STOP",-50.0,"TARGET",100.0],["2026-01-29",-1,3,"STOP",-50.0,"TARGET",100.0],["2026-01-30",-1,0,"TARGET",100.0,"STOP",-50.0],["2026-02-01",-1,0,"STOP",-50.0,"STOP",-50.0],["2026-02-02",1,2,"STOP",-50.0,"STOP",-50.0],["2026-02-03",-1,5,"STOP",-50.0,"TARGET",100.0],["2026-02-04",1,3,"STOP",-50.0,"STOP",-50.0],["2026-02-05",-1,3,"STOP",-50.0,"TARGET",100.0],["2026-02-06",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-02-09",-1,3,"TIME",44.55,"STOP",-50.0],["2026-02-10",-1,0,"TIME",16.1,"STOP",-50.0],["2026-02-11",-1,0,"STOP",-50.0,"TIME",22.15],["2026-02-12",-1,3,"STOP",-50.0,"TIME",30.45],["2026-02-13",1,0,"STOP",-50.0,"TARGET",100.0],["2026-02-16",1,2,"TARGET",100.0,"STOP",-50.0],["2026-02-17",-1,2,"TARGET",100.0,"STOP",-50.0],["2026-02-18",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-02-19",-1,2,"STOP",-50.0,"TARGET",100.0],["2026-02-20",-1,1,"TARGET",100.0,"STOP",-50.0],["2026-02-23",1,4,"STOP",-50.0,"TARGET",100.0],["2026-02-24",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-02-25",1,3,"STOP",-50.0,"STOP",-50.0],["2026-02-26",-1,2,"STOP",-50.0,"STOP",-50.0],["2026-02-27",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-03-02",1,5,"STOP",-50.0,"STOP",-50.0],["2026-03-04",-1,2,"TARGET",100.0,"STOP",-50.0],["2026-03-05",-1,2,"TARGET",100.0,"STOP",-50.0],["2026-03-06",1,1,"STOP",-50.0,"TARGET",100.0],["2026-03-09",-1,5,"TARGET",100.0,"STOP",-50.0],["2026-03-10",-1,5,"STOP",-50.0,"STOP",-50.0],["2026-03-11",1,0,"STOP",-50.0,"TARGET",100.0],["2026-03-12",-1,3,"TARGET",100.0,"STOP",-50.0],["2026-03-13",1,0,"STOP",-50.0,"TARGET",100.0],["2026-03-16",1,2,"TARGET",100.0,"STOP",-50.0],["2026-03-17",-1,5,"TARGET",100.0,"STOP",-50.0],["2026-03-18",1,4,"STOP",-50.0,"STOP",-50.0],["2026-03-19",1,4,"STOP",-50.0,"TARGET",100.0],["2026-03-20",1,5,"STOP",-50.0,"STOP",-50.0],["2026-03-23",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-03-24",-1,1,"STOP",-50.0,"TARGET",100.0],["2026-03-25",1,5,"TARGET",100.0,"STOP",-50.0],["2026-03-27",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-03-30",1,1,"TARGET",100.0,"STOP",-50.0],["2026-04-01",1,1,"STOP",-50.0,"TARGET",100.0],["2026-04-02",-1,5,"STOP",-50.0,"STOP",-50.0],["2026-04-06",-1,5,"TARGET",100.0,"STOP",-50.0],["2026-04-07",1,2,"STOP",-50.0,"STOP",-50.0],["2026-04-08",1,1,"TARGET",100.0,"STOP",-50.0],["2026-04-09",1,3,"STOP",-50.0,"TARGET",100.0],["2026-04-10",1,2,"TARGET",100.0,"STOP",-50.0],["2026-04-13",1,0,"TARGET",100.0,"STOP",-50.0],["2026-04-15",1,1,"TIME",35.2,"STOP",-50.0],["2026-04-16",1,0,"STOP",-50.0,"TARGET",100.0],["2026-04-17",1,3,"STOP",-50.0,"STOP",-50.0],["2026-04-20",-1,0,"STOP",-50.0,"TARGET",100.0],["2026-04-21",1,3,"TARGET",100.0,"STOP",-50.0],["2026-04-22",-1,1,"STOP",-50.0,"TIME",57.4],["2026-04-23",1,1,"STOP",-50.0,"STOP",-50.0],["2026-04-24",-1,2,"STOP",-50.0,"TARGET",100.0],["2026-04-27",1,4,"STOP",-50.0,"STOP",-50.0],["2026-04-28",1,3,"STOP",-50.0,"STOP",-50.0],["2026-04-29",1,0,"TARGET",100.0,"STOP",-50.0],["2026-04-30",-1,5,"STOP",-50.0,"STOP",-50.0],["2026-05-04",1,5,"STOP",-50.0,"STOP",-50.0],["2026-05-05",-1,3,"STOP",-50.0,"STOP",-50.0],["2026-05-06",1,0,"STOP",-50.0,"TARGET",100.0],["2026-05-07",-1,3,"STOP",-50.0,"STOP",-50.0],["2026-05-08",1,0,"STOP",-50.0,"TARGET",100.0],["2026-05-11",-1,0,"STOP",-50.0,"TARGET",100.0],["2026-05-12",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-05-13",1,0,"STOP",-50.0,"TARGET",100.0],["2026-05-14",1,2,"STOP",-50.0,"TARGET",100.0],["2026-05-15",1,2,"STOP",-50.0,"STOP",-50.0],["2026-05-18",-1,4,"STOP",-50.0,"STOP",-50.0],["2026-05-19",1,4,"STOP",-50.0,"TARGET",100.0],["2026-05-20",1,0,"TARGET",100.0,"STOP",-50.0],["2026-05-21",-1,3,"STOP",-50.0,"STOP",-50.0],["2026-05-22",1,3,"TIME",-20.9,"STOP",-50.0],["2026-05-25",1,2,"STOP",-50.0,"STOP",-50.0],["2026-05-26",1,1,"STOP",-50.0,"STOP",-50.0],["2026-05-27",1,1,"TIME",3.7,"STOP",-50.0],["2026-05-29",-1,0,"STOP",-50.0,"STOP",-50.0],["2026-06-01",-1,3,"STOP",-50.0,"TARGET",100.0],["2026-06-02",1,2,"TARGET",100.0,"STOP",-50.0],["2026-06-03",-1,5,"STOP",-50.0,"TARGET",100.0],["2026-06-04",1,2,"TARGET",100.0,"STOP",-50.0],["2026-06-05",-1,0,"STOP",-50.0,"STOP",-50.0],["2026-06-08",1,3,"TARGET",100.0,"STOP",-50.0],["2026-06-09",-1,1,"STOP",-50.0,"TARGET",100.0],["2026-06-10",1,4,"STOP",-50.0,"STOP",-50.0],["2026-06-11",1,0,"TARGET",100.0,"STOP",-50.0],["2026-06-12",-1,0,"STOP",-50.0,"STOP",-50.0],["2026-06-15",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-06-16",1,0,"TIME",49.55,"STOP",-50.0],["2026-06-17",-1,1,"TIME",60.85,"STOP",-50.0],["2026-06-18",1,0,"STOP",-50.0,"STOP",-50.0],["2026-06-19",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-06-22",1,1,"TIME",-24.75,"TIME",24.75],["2026-06-23",1,0,"STOP",-50.0,"TARGET",100.0],["2026-06-24",1,4,"STOP",-50.0,"STOP",-50.0],["2026-06-25",1,1,"TARGET",100.0,"STOP",-50.0],["2026-06-29",1,0,"STOP",-50.0,"STOP",-50.0],["2026-06-30",-1,5,"TARGET",100.0,"STOP",-50.0],["2026-07-01",1,1,"TARGET",100.0,"STOP",-50.0],["2026-07-02",1,2,"TIME",66.8,"STOP",-50.0],["2026-07-03",-1,1,"STOP",-50.0,"TIME",75.6],["2026-07-06",1,2,"TARGET",100.0,"STOP",-50.0],["2026-07-07",-1,0,"STOP",-50.0,"STOP",-50.0],["2026-07-08",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-07-09",1,4,"TARGET",100.0,"STOP",-50.0],["2026-07-10",1,2,"TIME",39.75,"STOP",-50.0],["2026-07-13",-1,0,"TARGET",100.0,"STOP",-50.0],["2026-07-14",1,3,"STOP",-50.0,"TARGET",100.0],["2026-07-15",1,4,"STOP",-50.0,"TARGET",100.0],["2026-07-16",-1,0,"STOP",-50.0,"STOP",-50.0],["2026-07-17",1,4,"TARGET",100.0,"STOP",-50.0],["2026-07-20",1,0,"STOP",-50.0,"STOP",-50.0],["2026-07-21",1,1,"STOP",-50.0,"TARGET",100.0],["2026-07-22",-1,4,"STOP",-50.0,"TIME",29.4],["2026-07-23",1,0,"STOP",-50.0,"STOP",-50.0],["2026-07-24",1,1,"STOP",-50.0,"STOP",-50.0],["2026-07-27",1,0,"STOP",-50.0,"STOP",-50.0],["2026-07-28",1,1,"STOP",-50.0,"TIME",37.7],["2026-07-29",1,0,"TARGET",100.0,"STOP",-50.0],["2026-07-30",1,1,"TIME",42.4,"STOP",-50.0],["2026-07-31",-1,0,"TIME",46.55,"STOP",-50.0],["2026-08-03",-1,1,"TIME",44.6,"STOP",-50.0],["2026-08-04",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-08-05",-1,2,"STOP",-50.0,"TARGET",100.0],["2026-08-06",-1,0,"TIME",-4.55,"TIME",4.55],["2026-08-07",1,3,"STOP",-50.0,"TIME",61.45],["2026-08-10",-1,1,"TIME",8.65,"STOP",-50.0],["2026-08-11",-1,4,"STOP",-50.0,"TIME",21.6],["2026-08-12",-1,0,"STOP",-50.0,"TARGET",100.0],["2026-08-13",-1,4,"TIME",3.5,"STOP",-50.0],["2026-08-14",-1,2,"TIME",64.8,"STOP",-50.0],["2026-08-17",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-08-18",1,1,"STOP",-50.0,"TIME",29.8],["2026-08-19",-1,2,"STOP",-50.0,"TIME",45.5],["2026-08-20",-1,1,"TIME",47.1,"STOP",-50.0],["2026-08-21",-1,2,"TIME",4.9,"TIME",-4.9],["2026-08-24",1,0,"STOP",-50.0,"TARGET",100.0],["2026-08-25",1,0,"STOP",-50.0,"STOP",-50.0],["2026-08-26",1,0,"STOP",-50.0,"TIME",61.95],["2026-08-27",-1,3,"STOP",-50.0,"TIME",46.55],["2026-08-28",1,1,"STOP",-50.0,"TIME",19.9],["2026-08-31",-1,3,"STOP",-50.0,"STOP",-50.0],["2026-09-01",-1,0,"STOP",-50.0,"STOP",-50.0],["2026-09-02",-1,1,"TIME",50.25,"STOP",-50.0],["2026-09-03",-1,0,"STOP",-50.0,"TIME",86.35],["2026-09-04",-1,0,"TIME",28.1,"STOP",-50.0],["2026-09-07",-1,2,"STOP",-50.0,"TIME",81.6],["2026-09-08",-1,3,"TIME",-28.1,"TIME",28.1],["2026-09-09",-1,0,"TIME",-23.9,"STOP",-50.0],["2026-09-10",-1,0,"TIME",-26.9,"TIME",26.9],["2026-09-11",-1,0,"TARGET",100.0,"STOP",-50.0],["2026-09-15",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-09-16",1,0,"STOP",-50.0,"STOP",-50.0],["2026-09-17",1,2,"TARGET",100.0,"STOP",-50.0],["2026-09-18",-1,1,"TIME",83.05,"STOP",-50.0],["2026-09-21",1,3,"TIME",48.6,"STOP",-50.0],["2026-09-22",-1,0,"STOP",-50.0,"TARGET",100.0],["2026-09-23",1,0,"TIME",53.25,"STOP",-50.0],["2026-09-24",1,1,"STOP",-50.0,"TARGET",100.0],["2026-09-25",1,4,"STOP",-50.0,"TIME",-5.4],["2026-09-28",-1,5,"STOP",-50.0,"TARGET",100.0],["2026-09-29",-1,4,"STOP",-50.0,"STOP",-50.0],["2026-09-30",1,2,"STOP",-50.0,"STOP",-50.0],["2026-10-01",-1,0,"STOP",-50.0,"STOP",-50.0],["2026-10-05",1,1,"STOP",-50.0,"STOP",-50.0],["2026-10-06",-1,0,"TARGET",100.0,"STOP",-50.0],["2026-10-07",-1,3,"STOP",-50.0,"STOP",-50.0],["2026-10-08",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-10-09",1,3,"TARGET",100.0,"STOP",-50.0],["2026-10-12",-1,0,"STOP",-50.0,"TARGET",100.0],["2026-10-13",1,4,"TARGET",100.0,"STOP",-50.0],["2026-10-14",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-10-15",1,3,"TARGET",100.0,"STOP",-50.0],["2026-10-16",-1,4,"TARGET",100.0,"STOP",-50.0],["2026-10-19",-1,5,"TARGET",100.0,"STOP",-50.0],["2026-10-21",1,3,"STOP",-50.0,"TARGET",100.0],["2026-10-22",-1,4,"TARGET",100.0,"STOP",-50.0],["2026-10-23",-1,0,"STOP",-50.0,"TARGET",100.0],["2026-10-26",-1,2,"STOP",-50.0,"STOP",-50.0],["2026-10-27",1,1,"STOP",-50.0,"STOP",-50.0],["2026-10-28",-1,5,"TARGET",100.0,"STOP",-50.0],["2026-10-29",1,2,"TARGET",100.0,"STOP",-50.0],["2026-10-30",-1,0,"STOP",-50.0,"STOP",-50.0],["2026-11-02",1,2,"STOP",-50.0,"STOP",-50.0],["2026-11-03",1,1,"TARGET",100.0,"STOP",-50.0],["2026-11-04",1,5,"STOP",-50.0,"TARGET",100.0],["2026-11-05",-1,1,"TARGET",100.0,"STOP",-50.0],["2026-11-06",-1,1,"TARGET",100.0,"STOP",-50.0],["2026-11-09",-1,4,"STOP",-50.0,"TARGET",100.0],["2026-11-11",1,0,"STOP",-50.0,"STOP",-50.0],["2026-11-12",1,4,"STOP",-50.0,"STOP",-50.0],["2026-11-13",-1,3,"TARGET",100.0,"STOP",-50.0],["2026-11-16",1,1,"TARGET",100.0,"STOP",-50.0],["2026-11-17",1,2,"TARGET",100.0,"STOP",-50.0],["2026-11-18",-1,1,"STOP",-50.0,"TARGET",100.0],["2026-11-19",-1,3,"TARGET",100.0,"STOP",-50.0],["2026-11-20",1,3,"TARGET",100.0,"STOP",-50.0],["2026-11-23",-1,5,"STOP",-50.0,"STOP",-50.0],["2026-11-25",1,4,"STOP",-50.0,"STOP",-50.0],["2026-11-26",-1,2,"STOP",-50.0,"STOP",-50.0],["2026-11-27",-1,1,"STOP",-50.0,"STOP",-50.0],["2026-11-30",1,1,"STOP",-50.0,"STOP",-50.0],["2026-12-01",1,0,"STOP",-50.0,"TARGET",100.0],["2026-12-02",-1,5,"STOP",-50.0,"TARGET",100.0],["2026-12-03",-1,0,"STOP",-50.0,"TARGET",100.0],["2026-12-04",-1,0,"STOP",-50.0,"TARGET",100.0],["2026-12-07",-1,0,"TIME",92.5,"STOP",-50.0],["2026-12-08",1,2,"TARGET",100.0,"STOP",-50.0],["2026-12-09",1,2,"STOP",-50.0,"STOP",-50.0],["2026-12-10",1,4,"STOP",-50.0,"TARGET",100.0],["2026-12-11",1,3,"TARGET",100.0,"STOP",-50.0]],"grid":{"25_50":[-0.2041,-1.6393,1.2195],"25_75":[1.3073,0.9299,1.6817],"25_100":[0.9482,-0.7328,2.6154],"25_125":[0.6904,0.0869,1.289],"25_150":[0.6002,-2.5398,3.7146],"25_200":[4.348,1.7549,6.9199],"25_250":[3.1067,-0.2779,6.4638],"50_50":[1.2129,3.0102,-0.5699],"50_75":[1.4612,3.5303,-0.5911],"50_100":[0.5124,0.0713,0.95],"50_125":[0.0982,1.2672,-1.0614],"50_150":[0.0814,-2.2365,2.3805],"50_200":[4.8716,4.5754,5.1654],"50_250":[3.4347,1.8377,5.0187],"75_50":[8.3506,8.675,8.0289],"75_75":[8.1647,8.3967,7.9346],"75_100":[7.0963,4.9971,9.1785],"75_125":[6.6676,4.8939,8.4268],"75_150":[6.8435,0.8381,12.8],"75_200":[11.0343,6.3287,15.7016],"75_250":[9.909,3.7959,15.9724],"100_50":[8.2753,8.2705,8.2801],"100_75":[5.6149,2.7799,8.4268],"100_100":[2.7008,-3.2,8.5537],"100_125":[2.24,-2.5041,6.9455],"100_150":[2.7767,-5.8352,11.3187],"100_200":[7.0696,0.0652,14.0171],"100_250":[5.8135,-2.5254,14.0846],"125_50":[7.1965,5.5164,8.863],"125_75":[3.0539,-0.9988,7.0736],"125_100":[-0.3765,-8.0033,7.1882],"125_125":[-0.4065,-7.1025,6.235],"125_150":[0.0282,-10.6385,10.6081],"125_200":[4.6271,-3.9184,13.1033],"125_250":[2.7902,-7.4705,12.9675],"150_50":[4.7367,3.4561,6.0069],"150_75":[-0.3339,-5.1295,4.4228],"150_100":[-4.1441,-12.8299,4.4711],"150_125":[-4.2761,-12.134,3.5179],"150_150":[-4.1476,-16.2848,7.8911],"150_200":[0.9012,-9.5648,11.2821],"150_250":[-0.7188,-13.3217,11.7817]},"targets":[50,75,100,125,150,200,250],"stops":[25,50,75,100,125,150],"edges":[20,40,60,80,120],"split":"2026-06-16","target":100,"stop":50,"cost":5};
+const $=i=>document.getElementById(i),WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const RES={TARGET:"Target hit",STOP:"Stop hit",TIME:"Time exit"};
+
+const num=(v,d=0)=>{const a=Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});return(v<0&&/[1-9]/.test(a)?"−":"")+a;};
+const sg=(v,d=0)=>{const s=num(v,d);return v>0&&/[1-9]/.test(s)?"+"+s:s;};
+
+const days=DATA.days.map((r,i)=>{const u=new Date(r[0]+"T00:00:00Z"),m=MN[u.getUTCMonth()],y=String(u.getUTCFullYear()),wd=u.getUTCDay();
+  return{i,date:r[0],sig:r[1],size:r[2],long:{r:r[3],p:r[4]},short:{r:r[5],p:r[6]},wd,label:WD[wd]+" "+u.getUTCDate()+" "+m+" "+y,ym:m+" "+y.slice(2)};});
+const RULES=[["with","Follow the opening",s=>s],["against","Go against the opening",s=>-s],["pl","Positive opening: long",s=>s>0?1:0],["ps","Positive opening: short",s=>s>0?-1:0],["ns","Negative opening: short",s=>s<0?-1:0],["nl","Negative opening: long",s=>s<0?1:0]].map(([id,label,side])=>({id,label,side}));
+let S={rule:"with",cost:DATA.cost,net:true};
+const fee=()=>S.net?S.cost:0;
+function run(R){const out=[];for(const D of days){const side=R.side(D.sig);if(!side)continue;const q=side>0?D.long:D.short;out.push({D,r:q.r,net:q.p-fee()});}return out;}
+function stats(a){
+  const n=a.length;if(!n)return null;
+  let w=0,sw=0,sl=0,cum=0,top=0,dd=0;const c={TARGET:0,STOP:0,TIME:0};
+  for(const x of a){c[x.r]++;if(x.net>0){w++;sw+=x.net;}else sl+=x.net;cum+=x.net;top=Math.max(top,cum);dd=Math.max(dd,top-cum);}
+  const p=w/n,z=1.96,q=1+z*z/n,m=(p+z*z/2/n)/q,h=z*Math.sqrt(p*(1-p)/n+z*z/4/n/n)/q,aw=w?sw/w:0,al=n-w?sl/(n-w):0;
+  return{n,w,p,lo:m-h,hi:m+h,aw,al,avg:cum/n,total:cum,dd,c,be:w&&n-w?-al/(aw-al):null};
+}
+
+/* ---- drawing helpers ---- */
+function el(t,a,p,txt){const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
+function h(t,p,txt,a){const e=document.createElement(t);if(txt!=null)e.textContent=txt;for(const k in a||{})e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function svg(box,H,label){box.textContent="";const W=Math.max(260,box.clientWidth);return[el("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img","aria-label":label},box),W];}
+function ticks(a,b,n){const s=(b-a)/n||1,m=10**Math.floor(Math.log10(s)),st=[1,2,2.5,5,10].map(v=>v*m).find(v=>v>=s*.999),o=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(6)||0);return o;}
+const tip=$("tip");
+function showTip(x,y,title,rows){
+  tip.textContent="";h("div",tip,title).style.color="var(--ink2)";
+  for(const[v,l,c]of rows){const r=h("div",tip);if(c)h("i",r).style.borderColor=c;h("b",r,v);h("span",r,l);}
+  tip.style.display="block";const b=tip.getBoundingClientRect();
+  tip.style.left=Math.max(6,Math.min(x+14,innerWidth-b.width-8))+"px";
+  tip.style.top=(y+14+b.height>innerHeight?y-b.height-12:y+14)+"px";
+}
+const hideTip=()=>{tip.style.display="none";};
+function table(box,head,rows){
+  box.textContent="";const t=h("table",box),tr=h("tr",h("thead",t));head.forEach(x=>h("th",tr,x,{scope:"col"}));
+  const b=h("tbody",t);rows.forEach(r=>{const q=h("tr",b);r.forEach(c=>h("td",q,c));});return b;
+}
+function yAxis(g,Y,vals,x1,x2){for(const v of vals){el("line",{x1,x2,y1:Y(v),y2:Y(v),stroke:v===0?"var(--axis)":"var(--grid)"},g);el("text",{x:x1-7,y:Y(v)+4,"text-anchor":"end"},g,num(v));}}
+
+/* ---- charts ---- */
+function equity(box,a,b,la,lb,H){
+  const ser=[[a,"var(--with)",la],[b,"var(--against)",lb]].map(([tr,col,lab])=>{const by=new Map(tr.map(x=>[x.D.i,x.net]));let c=0;return{col,lab,st:stats(tr),y:days.map(D=>c+=by.get(D.i)||0)};});
+  box.textContent="";const lg=h("div",box,null,{class:"leg"});
+  for(const s of ser){const q=h("span",lg);h("i",q).style.borderColor=s.col;q.append(`${s.lab}: ${s.st?sg(s.st.total):"no trades"} `);if(s.st)h("span",q,`(worst losing stretch ${num(s.st.dd)})`,{class:"sub"});}
+  const[g,W]=svg(h("div",box),H,ser.map(s=>`${s.lab} ends at ${s.st?num(s.st.total):0} points`).join("; ")+". Use arrow keys to read values.");
+  const L=52,R=10,T=10,B=24,all=ser.flatMap(s=>s.y).concat(0);let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo||100)*.06;lo-=pad;hi+=pad;
+  const X=i=>L+i*(W-L-R)/(days.length-1),Y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
+  yAxis(g,Y,ticks(lo,hi,5),L,W-R);
+  let last=-99;days.forEach((D,i)=>{if(i&&D.ym!==days[i-1].ym&&X(i)-last>54&&X(i)<W-40){last=X(i);el("text",{x:X(i),y:H-5},g,D.ym);}});
+  for(const s of ser)el("path",{d:"M"+s.y.map((v,i)=>X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("L"),fill:"none",stroke:s.col,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},g);
+  const cr=el("g",{visibility:"hidden"},g),ln=el("line",{y1:T,y2:H-B,stroke:"var(--ink2)"},cr),dots=ser.map(s=>el("circle",{r:4,fill:s.col,stroke:"var(--surface)","stroke-width":2},cr));let at=days.length-1;
+  const show=(i,x,y)=>{
+    at=Math.max(0,Math.min(days.length-1,i));cr.setAttribute("visibility","visible");ln.setAttribute("x1",X(at));ln.setAttribute("x2",X(at));
+    ser.forEach((s,k)=>{dots[k].setAttribute("cx",X(at));dots[k].setAttribute("cy",Y(s.y[at]));});
+    const b=g.getBoundingClientRect();showTip(x??b.left+X(at),y??b.top+20,days[at].label,ser.map(s=>[sg(s.y[at]),s.lab,s.col]));};
+  const off=()=>{cr.setAttribute("visibility","hidden");hideTip();};
+  g.addEventListener("pointermove",e=>{const b=g.getBoundingClientRect();show(Math.round((e.clientX-b.left-L)*(days.length-1)/(W-L-R)),e.clientX,e.clientY);});
+  g.addEventListener("pointerleave",off);g.setAttribute("tabindex",0);g.addEventListener("blur",off);
+  g.addEventListener("keydown",e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();show(at+d);}});
+}
+function columns(box,tbox,groups,name){
+  const H=230,[g,W]=svg(box,H,`Total points by ${name}; values are in the table below`),L=48,R=6,T=14,B=26,v=groups.map(x=>x.s?x.s.total:0);
+  let lo=Math.min(0,...v),hi=Math.max(0,...v);const pad=(hi-lo||100)*.06;if(lo<0)lo-=pad;if(hi>0||lo===0)hi+=pad;
+  const Y=q=>T+(hi-q)*(H-T-B)/(hi-lo),bw=(W-L-R)/groups.length,w=Math.min(24,bw-4),every=Math.ceil(46/bw);
+  yAxis(g,Y,ticks(lo,hi,4),L,W-R);
+  groups.forEach((x,i)=>{
+    const cx=L+bw*(i+.5),y=Y(v[i]),z=Y(0),r=Math.min(4,Math.abs(y-z)),s=y<z?1:-1;
+    const p=el("path",{d:`M${cx-w/2} ${z}V${y+s*r}Q${cx-w/2} ${y} ${cx-w/2+r} ${y}H${cx+w/2-r}Q${cx+w/2} ${y} ${cx+w/2} ${y+s*r}V${z}Z`,fill:"var(--with)"},g);
+    if(i%every===0)el("text",{x:cx,y:H-6,"text-anchor":"middle"},g,x.k);
+    const hit=el("rect",{x:cx-bw/2,y:T,width:bw,height:H-T-B,fill:"transparent",tabindex:0,"aria-label":`${x.k}: ${num(v[i])} points`},g);
+    const on=(a,b)=>{p.setAttribute("opacity",.75);showTip(a,b,x.k,x.s?[[sg(x.s.total),"points"],[x.s.n,"trades"],[Math.round(x.s.p*100)+"%","profitable"]]:[["0","trades"]]);},off=()=>{p.removeAttribute("opacity");hideTip();};
+    hit.addEventListener("pointermove",e=>on(e.clientX,e.clientY));hit.addEventListener("pointerleave",off);
+    hit.addEventListener("focus",()=>{const b=hit.getBoundingClientRect();on(b.left+bw/2,b.top+10);});hit.addEventListener("blur",off);
+  });
+  table(tbox,[name[0].toUpperCase()+name.slice(1),"Trades","Profitable","Average","Total"],groups.filter(x=>x.s).map(x=>[x.k,x.s.n,Math.round(x.s.p*100)+"%",sg(x.s.avg,1),sg(x.s.total)]));
+}
+function group(tr,keyf,order){const m=new Map(order.map(k=>[k,[]]));for(const x of tr)m.get(keyf(x)).push(x);return order.map(k=>({k,s:stats(m.get(k))}));}
+
+function grids(){
+  const box=$("grids"),f=fee(),v=Object.values(DATA.grid).map(c=>c.map(x=>x-f)),mx=Math.max(1,...v.flat().map(Math.abs));
+  $("gridText").textContent=`${v.filter(c=>c[1]>0&&c[2]>0).length} of ${v.length} combinations were profitable in both halves ${S.net?"after":"before"} cost.`;
+  box.textContent="";
+  ["Full year","First half","Second half"].forEach((name,k)=>{
+    const d=h("div",box);h("h3",d,name);h("div",d,"Target across, stop down",{class:"sub"});
+    const t=h("table",d,null,{class:"heat"}),r=h("tr",h("thead",t));h("th",r,"");DATA.targets.forEach(x=>h("th",r,x,{scope:"col"}));const b=h("tbody",t);
+    for(const a of DATA.stops){const q=h("tr",b);h("th",q,a,{scope:"row"});for(const x of DATA.targets){
+      const z=DATA.grid[a+"_"+x][k]-f,on=a===DATA.stop&&x===DATA.target,c=h("td",q,sg(z,1));
+      c.style.cssText=`height:32px;border-radius:4px;font-size:12px;background:color-mix(in srgb, var(${z<0?"--neg":"--with"}) ${Math.round(58*Math.abs(z)/mx)}%, var(--mid))${on?";outline:2px solid var(--ink);font-weight:700":""}`;
+      c.onpointermove=e=>showTip(e.clientX,e.clientY,`${name}: target ${x}, stop ${a}`,[[sg(z,1),"points per trade"]]);c.onpointerleave=hideTip;
+    }}
+  });
+}
+function render(){
+  hideTip();
+  const R=Object.fromEntries(RULES.map(r=>[r.id,run(r)])),tr=R[S.rule],s=stats(tr),w=S.net?"after cost":"before cost",pc=v=>(v*100).toFixed(1)+"%";
+  const tl=$("tiles");tl.textContent="";const tile=(l,v,n)=>{const d=h("div",tl);h("span",d,l);h("b",d,v);h("span",d,n);};
+  const half=[0,1].map(k=>stats(tr.filter(x=>(x.D.date>=DATA.split)===!!k)));
+  $("verdict").textContent=`${RULES.find(r=>r.id===S.rule).label}: ${Math.abs(s.total)<.5?"broke even":(s.total>0?"made ":"lost ")+num(Math.abs(s.total))+" points"} ${w}`;
+  $("verdict2").textContent=`First half ${sg(half[0].total)}, second half ${sg(half[1].total)}. Target ${DATA.target}, stop ${DATA.stop}.`;
+  tile("Chance of profit",pc(s.p),`likely range ${Math.round(s.lo*100)} to ${Math.round(s.hi*100)}%`);
+  tile("Needed to break even",s.be==null?"n/a":pc(s.be),"at these average wins and losses");
+  tile("Average win",sg(s.aw,1),`${s.w} trades`);tile("Average loss",sg(s.al,1),`${s.n-s.w} trades`);
+  tile("Average per trade",sg(s.avg,1),`${s.n} trades`);tile("Worst losing stretch",num(s.dd),"points, peak to low");
+  equity($("eqAll"),R.with,R.against,"With the opening","Against the opening",300);
+  equity($("eqPos"),R.pl,R.ps,"Long (with)","Short (against)",230);
+  equity($("eqNeg"),R.ns,R.nl,"Short (with)","Long (against)",230);
+  const yms=[...new Set(days.map(D=>D.ym))],cum=RULES.map(()=>0);
+  table($("eqTable"),["Month end",...RULES.map(r=>r.label)],yms.map(m=>[m,...RULES.map((r,k)=>sg(cum[k]+=R[r.id].reduce((z,x)=>z+(x.D.ym===m?x.net:0),0)))]));
+  const tb=table($("rules"),["Rule","Trades","Chance of profit","Likely range","Target hit","Stop hit","Time exit","Avg win","Avg loss","Avg per trade","Total"],RULES.map(r=>{const q=stats(R[r.id]);return[r.label,q.n,pc(q.p),`${Math.round(q.lo*100)} to ${Math.round(q.hi*100)}%`,...["TARGET","STOP","TIME"].map(z=>Math.round(100*q.c[z]/q.n)+"%"),sg(q.aw,1),sg(q.al,1),sg(q.avg,1),sg(q.total)];}));
+  [...tb.rows].forEach((q,i)=>{q.className="pick"+(RULES[i].id===S.rule?" on":"");q.tabIndex=0;q.onclick=()=>{S.rule=RULES[i].id;sync();render();};q.onkeydown=e=>{if(e.key==="Enter")q.onclick();};});
+  grids();
+  columns($("months"),$("monthsT"),group(tr,x=>x.D.ym,yms),"month");
+  columns($("wdays"),$("wdaysT"),group(tr,x=>WD[x.D.wd],[1,2,3,4,5,6,0].filter(k=>days.some(D=>D.wd===k)).map(k=>WD[k])),"weekday");
+  const ed=[0,...DATA.edges];
+  table($("buckets"),["Opening move (points)","Trades","Chance of profit","Average","Total"],ed.map((a,i)=>{const q=stats(tr.filter(x=>x.D.size===i));return[i===ed.length-1?`${a} or more`:`${a} to under ${ed[i+1]}`,...(q?[q.n,Math.round(q.p*100)+"%",sg(q.avg,1),sg(q.total)]:[0,"","",""])];}));
+}
+function sync(){$("rule").value=S.rule;$("cost").value=S.cost;$("net").checked=S.net;}
+RULES.forEach(r=>h("option",$("rule"),r.label,{value:r.id}));
+$("scope").textContent=`Nifty 50 spot, ${days[0].label} to ${days[days.length-1].label}, ${days.length} trading days.`;
+$("rule").onchange=()=>{S.rule=$("rule").value;render();};$("net").onchange=()=>{S.net=$("net").checked;render();};
+$("cost").onchange=()=>{const v=parseFloat($("cost").value);S.cost=isFinite(v)?Math.min(100,Math.max(0,v)):DATA.cost;sync();render();};
+let rw=innerWidth,tm;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;clearTimeout(tm);tm=setTimeout(render,150);}});addEventListener("scroll",hideTip,{passive:true});
+sync();render();
+</script></body></html>

@@ -1,0 +1,6 @@
+data/
+*.csv
+nifty_open_930_dashboard.html
+public/
+.venv/
+__pycache__/
